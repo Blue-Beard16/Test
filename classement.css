@@ -1,0 +1,86 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(180deg, #02164a 0%, #01103f 100%);
+    color: #f4f7ff;
+    padding: 32px 32px 48px;
+}
+
+h1 {
+    text-align: center;
+    font-size: clamp(2rem, 3vw, 3rem);
+    color: #e6f8ff;
+    margin-bottom: 32px;
+}
+
+.group {
+    margin-bottom: 30px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 22px;
+    border-radius: 18px;
+}
+
+.group h2 {
+    color: #e6f8ff;
+    margin: 0 0 16px;
+    font-size: 1.4rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: rgba(0, 183, 225, 0.25);
+    color: #b5e4ff;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+th, td {
+    padding: 12px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: center;
+    color: #d7e8ff;
+}
+
+tr:nth-child(even) {
+    background: rgba(0, 183, 225, 0.08);
+}
+
+tr:nth-child(odd) {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.error {
+    color: #ff6b6b;
+    font-weight: bold;
+    text-align: center;
+    padding: 20px;
+    background: rgba(255, 107, 107, 0.15);
+    border: 1px solid rgba(255, 107, 107, 0.3);
+    border-radius: 8px;
+}
+
+a.button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 14px 22px;
+    background: #00b7e1;
+    color: #001024;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 999px;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+a.button:hover {
+    transform: translateY(-2px);
+    background: #00d0ff;
+}

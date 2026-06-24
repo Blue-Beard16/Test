@@ -1,0 +1,129 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px 32px;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(180deg, #02164a 0%, #01103f 100%);
+    color: #f4f7ff;
+}
+
+nav {
+    padding: 18px 24px;
+    background: rgba(0, 183, 225, 0.14);
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    margin-bottom: 24px;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 12px;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+nav a:hover {
+    background: rgba(255, 255, 255, 0.16);
+    color: #e0f7ff;
+}
+
+body > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+button {
+    border: none;
+    border-radius: 999px;
+    padding: 14px 22px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: #00b7e1;
+    color: #001024;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    background: #00d0ff;
+    box-shadow: 0 14px 30px rgba(0, 183, 225, 0.18);
+}
+
+#load-dcp {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+#load-dcp:hover {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+#placeholder {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px;
+    padding: 24px;
+    min-height: 220px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.04);
+    color: #f4f7ff;
+}
+
+thead th {
+    background: rgba(0, 183, 225, 0.18);
+    color: #e6f8ff;
+    font-weight: 700;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 16px 14px;
+    vertical-align: middle;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+tbody tr:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+img {
+    border-radius: 4px;
+}
+
+p {
+    margin: 0;
+    color: #e5efff;
+}
+
+@media (max-width: 760px) {
+    body {
+        padding: 18px 18px 28px;
+    }
+
+    nav,
+    #placeholder {
+        padding: 18px;
+    }
+
+    button {
+        width: 100%;
+    }
+}

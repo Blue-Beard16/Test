@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classement - Coupe du Monde</title>
+    <link rel="stylesheet" href="classement.css">      
+</head>
+<body>
+
+    <h1>Classement - Coupe du Monde</h1>
+
+    <div id="classement">
+        Chargement...
+    </div>
+    <a href="Worldcup.html" class = "button"> Retour à l'acceuil </a>
+    <script>
+        async function loadClassement() {
+            const container = document.getElementById("classement");
+
+            function getNumericField(item, fields, defaultValue = 0) {
+                for (const field of fields) {
+                    if (
+                        item[field] != null &&
+                        item[field] !== "" &&
+                        !Number.isNaN(Number(item[field]))
+                    ) {
+      
+                      return Number(item[field]);
+                    }
+                }
+                return defaultValue;
+            }
+
+            function getTextField(item, fields, defaultValue = "") {
+                for (const field of fields) {
+                    if (item[field] != null && item[field] !== "") {
+                        return String(item[field]);
+                    }
+                }
+                return defaultValue;
+            }
+
+            try {
+                const teamsResponse = await fetch("https://worldcup26.ir/get/teams");
+                const groupsResponse = await fetch("https://worldcup26.ir/get/groups");
+
+                if (!teamsResponse.ok) {
+                    throw new Error(
+                        `Erreur /get/teams : ${teamsResponse.status}`
+                    );
+                }
+
+                if (!groupsResponse.ok) {
+                    throw new Error(
+                        `Erreur /get/groups : ${groupsResponse.status}`
+                    );
+                }
+
+                const groupsResponseData = await groupsResponse.json();
+                const teamsResponseData = await teamsResponse.json();
+
+                function ensureArray(value) {
+                    if (Array.isArray(value)) {
+                        return value;
+                    }
+                    if (value == null) {
+                        return [];
+                    }
+                    if (typeof value === "object") {
+                        if (Array.isArray(value.groups)) {
+                            return value.groups;
+                        }
+                        if (Array.isArray(value.data)) {
+                            return value.data;
+                        }
+                        if (Array.isArray(value.teams)) {
+                            return value.teams;
+                        }
+                        return [value];
+                    }
+                    return [];
+                }
+                const groups = ensureArray(groupsResponseData);
+                const teams = ensureArray(teamsResponseData);
+
+                console.log("GROUPS :", groups);
+                console.log("TEAMS :", teams);
+
+                container.innerHTML = "";
+
+                const teamsMap = {};
+                const teamNameToId = {};
+
+                const getTeamId = (item) =>
+                    getTextField(item, ["team_id", "id", "teamId", "id_team"], "");
+
+                const getTeamName = (item) =>
+                    getTextField(item, ["name_en", "name", "team_name", "nom", "teamName"], "");
+
+                teams.forEach(team => {
+                    const teamId = getTeamId(team);
+                    const teamName =
+                        getTeamName(team) || (teamId ? `Équipe ${teamId}` : "");
+
+                    if (teamId) {
+                        teamsMap[teamId] = teamName;
+                        team.team_id = teamId;
+                    }
+                    if (teamName) {
+                        teamNameToId[teamName.toLowerCase()] = teamId;
+                    }
+                    team.displayName = teamName;
+                });
+
+                groups.forEach(group => {
+                    const section = document.createElement("div");
+                    section.className = "group";
+
+                    const title = document.createElement("h2");
+                    title.textContent =
+                        getTextField(group, ["name", "group", "groupe"], "Groupe");
+
+                    section.appendChild(title);
+
+                    const teamList = Array.isArray(group.teams)
+                        ? [...group.teams]
+                        : [];
+
+                    
+                    teamList.sort((a, b) => {
+                        const getTeamName = (team) => {
+                            const id = getTextField(team, ["name_en","team_id", "id", "teamId", "id_team"], "");
+                            return (
+                                teamsMap[id] || getTextField(team, ["name_en","team_id", "id", "teamId", "id_team"], "")
+                            ).toLowerCase();
+                        };
+
+                        const nameA = getTeamName(a);
+                        const nameB = getTeamName(b);
+
+                        return nameA.localeCompare(nameB, 'fr', { sensitivity: 'base' });
+                    });
+
+                    const table = document.createElement("table");
+
+                    table.innerHTML = `
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Équipe</th>
+                                <th>Pts</th>
+                                <th>J</th>
+                                <th>BP</th>
+                                <th>BC</th>
+                                <th>Diff</th>
+                                <th>V</th>
+                                <th>N</th>
+                                <th>D</th>
+                            </tr>
+                        </thead>
+                    `;
+
+                    const tbody = document.createElement("tbody");
+
+                    teamList.forEach((team, index) => {
+                        const tr = document.createElement("tr");
+
+                        const gf = getNumericField(
+                            team,
+                            ["goals_for", "gf", "buts_pour", "bp"],
+                            0
+                        );
+                        const ga = getNumericField(
+                            team,
+                            ["goals_against", "ga", "buts_contre", "bc"],
+                            0
+                        );
+
+                        const teamId = getTextField(
+                            team,
+                            ["team_id", "id", "teamId", "id_team"],
+                            ""
+                        );
+
+                        tr.innerHTML = `
+                            <td>${index + 1}</td>
+                            <td>${
+                                teamsMap[teamId] ||
+                                getTextField(team, ["team_name_en","name", "team_name", "nom", "teamName"], "Inconnue")
+                            }</td>
+                            <td>${getNumericField(team, ["points", "pts", "points_total", "score"], 0)}</td>
+                            <td>${getNumericField(team, ["played", "matches", "j", "played_games"], 0)}</td>
+                            <td>${gf}</td>
+                            <td>${ga}</td>
+                            <td>${gf - ga}</td>
+                            <td>${getNumericField(team, ["wins", "victories", "v"], 0)}</td>
+                            <td>${getNumericField(team, ["draws", "nul", "n"], 0)}</td>
+                            <td>${getNumericField(team, ["losses", "defeats", "d"], 0)}</td>
+                        `;
+
+                        tbody.appendChild(tr);
+                    });
+
+                    table.appendChild(tbody);
+                    section.appendChild(table);
+                    container.appendChild(section);
+                });
+
+            } catch (error) {
+                console.error(error);
+
+                container.innerHTML = `
+                    <p class="error">
+                        Erreur : ${error.message}
+                    </p>
+                `;
+            }
+        }
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            loadClassement
+        );
+    </script>
+
+</body>
+</html>

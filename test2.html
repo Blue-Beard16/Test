@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Test</title>
+</head>
+
+<body>
+<form id="pronoForm">
+  <input type="text" id="teamA" placeholder="Équipe A">
+  <input type="number" id="scoreA" placeholder="Score A">
+  <input type="text" id="teamB" placeholder="Équipe B">
+  <input type="number" id="scoreB" placeholder="Score B">
+  <button type="submit">Valider</button>
+</form>
+
+<script>
+    document.getElementById("pronoForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const stored = window.localStorage.getItem("prono");
+
+
+        const prono = {
+            prono :stored ? JSON.parse(stored) : {},
+            teamA: document.getElementById("teamA").value,
+            scoreA:document.getElementById("scoreA").value, 
+            teamB: document.getElementById("teamB").value,
+            scoreB:document.getElementById("scoreB").value, 
+        };
+
+        window.localStorage.setItem("prono", JSON.stringify(prono));
+
+
+        
+
+        alert("Prédiction enregistrée.");
+        
+    });
+</script>
+
+</body>
+</html>
